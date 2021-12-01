@@ -65,9 +65,11 @@ One file part is 500 bytes long. \
 Write: `<File part data>` \
 Read: `0x0(File Part) <integer>(Index)`
 ### End file sequence flash: MODEM
+Send an empty packet before and after. \
 Write: `0x66(File) 0x03(End) 0x01(Modem/CP) <integer>(Byte Length) 0x0(Unknown) <integer>(Device Type)` \
 Read: `0x66(File)`
-### End file sequence  flash: PHONE
+### End file sequence flash: PHONE
+Send an empty packet before and after. \
 Write: `0x66(File) 0x03(End) 0x00(Phone/AP) <integer>(Byte Length) 0x0(Unknown) <integer>(Device Type)` \
 Read: `0x66(File)`
 ### Total Bytes
