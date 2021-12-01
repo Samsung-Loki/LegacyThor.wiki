@@ -54,5 +54,5 @@ Read: `0x65(PIT)`
 Write: `0x66(File) 0x0(Flash)` \
 Read: `0x66(File)`
 ### Flash file
-Block is `fileTransferSequenceMaxLength * fileTransferPacketSize`. \
-Blocks count is `fileSize / (block)`. \
+Sequence count is `fileSize / (fileTransferSequenceMaxLength * fileTransferPacketSize)`. \
+One sequence is 500 bytes long.
