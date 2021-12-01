@@ -74,3 +74,7 @@ Read: `0x64(Session) 0x0(Unknown)`
 ### Enable T-Flash
 Write: `0x64(Session) 0x0(Begin) 0x5(T-Flash)` \
 Read: `0x64(Session) 0x0(Unknown)`
+### NOT CONFIRMED PACKETS
+#### Request file dump
+Write: `0x66(File) 0x1(Dump)` \
+Read: `<unknown>`
