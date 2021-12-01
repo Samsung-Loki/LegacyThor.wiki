@@ -11,7 +11,7 @@ To perform a handshake, you need to send "ODIN", and check if response is "LOKE"
 
 ## Packets
 ### Begin Session
-Write: `0x64(Session) 0x0(Begin) 0x4(Length) 0x4(Protocol Version)` \
+Write: `0x64(Session) 0x0(Begin) 0x4(Protocol Version)` \
 Read: `0x64(Session) 0x0(Unknown)` \
 If Unknown is not 0:
 * fileTransferSequenceTimeout = 120000;
@@ -37,7 +37,7 @@ Write: `<PIT data buffer>` \
 Read: `0x65(PIT)`
 ### End PIT Flash
 Write: `0x65(PIT) 0x3(End)` \
-Read: `0x65(PIT) 0x0(Ignore)`
+Read: `0x65(PIT)`
 ### Request PIT data dump
 Write: `0x65(PIT) 0x1(Dump)` \
 Read: `0x65(PIT) 0x0(File Size)`
@@ -50,6 +50,9 @@ Read: `<PIT data block>`
 Identical to End PIT flash. \
 Write: `0x65(PIT) 0x3(End)` \
 Read: `0x65(PIT)`
-### Request flash
+### Request file flash
 Write: `0x66(File) 0x0(Flash)` \
 Read: `0x66(File)`
+### Flash file
+Block is `fileTransferSequenceMaxLength * fileTransferPacketSize`. \
+Blocks count is `fileSize / (block)`. \
