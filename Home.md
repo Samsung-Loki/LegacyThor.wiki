@@ -40,11 +40,11 @@ Write: `0x65(PIT) 0x3(End)` \
 Read: `0x65(PIT)`
 ### Request PIT data dump
 Write: `0x65(PIT) 0x1(Dump)` \
-Read: `0x65(PIT) 0x0(File Size)`
+Read: `0x65(PIT) <integer>(File Size)`
 ### Dump PIT data block
 One block is 500 bytes. \
 Send an empty packet after last block. \
-Write: `0x65(PIT) 0x2(FilePart) 0x0(Index)` \
+Write: `0x65(PIT) 0x2(FilePart) <integer>(Index)` \
 Read: `<PIT data block>`
 ### End PIT dump 
 Identical to End PIT flash. \
@@ -53,6 +53,12 @@ Read: `0x65(PIT)`
 ### Request file flash
 Write: `0x66(File) 0x0(Flash)` \
 Read: `0x66(File)`
-### Flash file
+### Begin file sequence flash
+Write: `0x66(File) 0x2(FilePart)` \
+Read: `0x66(File)`
+### Flash file sequence
 Sequence count is `fileSize / (fileTransferSequenceMaxLength * fileTransferPacketSize)`. \
-One sequence is 500 bytes long.
+Send an empty packet for the first file part. \
+One sequence is 500 bytes long (a file part). \
+Write: `<File part data>` \
+Read: `0x0(File Part) <integer>(Index)`
