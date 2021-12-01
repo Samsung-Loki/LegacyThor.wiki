@@ -56,9 +56,15 @@ Read: `0x66(File)`
 ### Begin file sequence flash
 Write: `0x66(File) 0x2(FilePart)` \
 Read: `0x66(File)`
-### Flash file sequence
+### Flash file sequence (a file part)
 Sequence count is `fileSize / (fileTransferSequenceMaxLength * fileTransferPacketSize)`. \
 Send an empty packet for the first file part. \
 One sequence is 500 bytes long (a file part). \
 Write: `<File part data>` \
 Read: `0x0(File Part) <integer>(Index)`
+### End file sequence (a file part) flash: MODEM
+Write: `0x66(File) 0x03(End) 0x01(Modem/CP) <integer>(File Part Byte Length) 0x0(Unknown) <integer>(Device Type)` \
+Read: `0x66(File)`
+### End file sequence (a file part) flash: PHONE
+Write: `0x66(File) 0x03(End) 0x00(Phone/AP) <integer>(File Part Byte Length) 0x0(Unknown) <integer>(Device Type)` \
+Read: `0x66(File)`
