@@ -30,7 +30,7 @@ Read: `0x64(Session) 0x0(Unknown)`
 Write: `0x65(PIT) 0x0(Flash)` \
 Read: `0x65(PIT)`
 ### Begin PIT Flash
-Write: `0x65(PIT) 0x2(Begin)` \
+Write: `0x65(PIT) 0x2(Begin) <long>(Byte Length)` \
 Read: `0x65(PIT)`
 ### Send PIT data
 Write: `<PIT data buffer>` \
