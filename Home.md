@@ -1,5 +1,5 @@
-# Odin protocol
-This wiki covers information about `Odin` protocol.
+# Odin v3/v4 protocol
+This wiki covers information about `Odin v3/v4` protocol.
 
 ## Handshake
 To perform a handshake, you need to send "ODIN", and check if response is "LOKE".
@@ -11,7 +11,7 @@ To perform a handshake, you need to send "ODIN", and check if response is "LOKE"
 
 ## Packets
 ### Begin Session
-Write: `0x64(Session) 0x0(Begin) 0x4(Protocol Version)` \
+Write: `0x64(Session) 0x0(Begin)` -or - `0x64(Session) 0x0(Begin) 0x4(Odin v4)` \
 Read: `0x64(Session) 0x0(Unknown)` \
 If Unknown is not 0:
 * fileTransferSequenceTimeout = 120000;
@@ -68,3 +68,9 @@ Read: `0x66(File)`
 ### End file sequence (a file part) flash: PHONE
 Write: `0x66(File) 0x03(End) 0x00(Phone/AP) <integer>(Byte Length) 0x0(Unknown) <integer>(Device Type)` \
 Read: `0x66(File)`
+### Total Bytes
+Write: `0x64(Session) 0x0(Begin) 0x2(Total Bytes) <integer>(Bytes Length)` \
+Read: `0x64(Session) 0x0(Unknown)`
+### Enable T-Flash
+Write: `0x64(Session) 0x0(Begin) 0x5(T-Flash)` \
+Read: `0x64(Session) 0x0(Unknown)`
