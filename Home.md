@@ -60,6 +60,7 @@ Read: `0x66(File)`
 Sequence count is `fileSize / (fileTransferSequenceMaxLength * fileTransferPacketSize)`. \
 Last sequence size is `lastSequenceSize % (fileTransferSequenceMaxLength * fileTransferPacketSize)`. \
 Sequence size is `(isLastSequence) ? lastSequenceSize : fileTransferSequenceMaxLength`. \
+Use `fileTransferSequenceTimeout` as timeout for IO. \
 Send an empty packet for the first file part. \
 One file part is 500 bytes long. \
 Write: `<File part data>` \
