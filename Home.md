@@ -54,7 +54,7 @@ Read: `0x65(PIT)`
 Write: `0x66(File) 0x0(Flash)` \
 Read: `0x66(File)`
 ### Begin file sequence flash
-Write: `0x66(File) 0x2(FilePart)` \
+Write: `0x66(File) 0x2(FilePart) <integer>(Byte Length)` \
 Read: `0x66(File)`
 ### Flash file sequence (a file part)
 Sequence count is `fileSize / (fileTransferSequenceMaxLength * fileTransferPacketSize)`. \
