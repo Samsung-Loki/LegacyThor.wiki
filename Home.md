@@ -69,7 +69,7 @@ Read: `0x66(File)`
 Write: `0x66(File) 0x03(End) 0x00(Phone/AP) <integer>(Byte Length) 0x0(Unknown) <integer>(Device Type)` \
 Read: `0x66(File)`
 ### Total Bytes
-Write: `0x64(Session) 0x0(Begin) 0x2(Total Bytes) <integer>(Bytes Length)` \
+Write: `0x64(Session) 0x0(Begin) 0x2(Total Bytes) <long>(Bytes Length)` \
 Read: `0x64(Session) 0x0(Unknown)`
 ### Enable T-Flash
 Write: `0x64(Session) 0x0(Begin) 0x5(T-Flash)` \
