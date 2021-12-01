@@ -28,13 +28,13 @@ Write: `0x64(Session) 0x1(Device Type)` \
 Read: `0x64(Session) 0x0(Unknown)`
 ### Request PIT flash
 Write: `0x65(PIT) 0x0(Flash)` \
-Read: `0x65(PIT) 0x0(Ignore)`
+Read: `0x65(PIT)`
 ### Begin PIT Flash
 Write: `0x65(PIT) 0x2(Begin)` \
-Read: `0x65(PIT) 0x0(Ignore)`
+Read: `0x65(PIT)`
 ### Send PIT data
 Write: `<PIT data buffer>` \
-Read: `0x65(PIT) 0x0(Ignore)`
+Read: `0x65(PIT)`
 ### End PIT Flash
 Write: `0x65(PIT) 0x3(End)` \
 Read: `0x65(PIT) 0x0(Ignore)`
@@ -43,9 +43,13 @@ Write: `0x65(PIT) 0x1(Dump)` \
 Read: `0x65(PIT) 0x0(File Size)`
 ### Dump PIT data block
 One block is 500 bytes. \
+Send an empty packet after last block. \
 Write: `0x65(PIT) 0x2(FilePart) 0x0(Index)` \
 Read: `<PIT data block>`
 ### End PIT dump 
 Identical to End PIT flash. \
 Write: `0x65(PIT) 0x3(End)` \
-Read: `0x65(PIT) 0x0(Ignore)`
+Read: `0x65(PIT)`
+### Request flash
+Write: `0x66(File) 0x0(Flash)` \
+Read: `0x66(File)`
