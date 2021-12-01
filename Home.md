@@ -58,7 +58,7 @@ Write: `0x66(File) 0x2(FilePart) <integer>(Byte Length)` \
 Read: `0x66(File)`
 ### Flash file a file part
 Sequence count is `fileSize / (fileTransferSequenceMaxLength * fileTransferPacketSize)`. \
-Last sequence size is `lastSequenceSize % (fileTransferSequenceMaxLength * fileTransferPacketSize)`
+Last sequence size is `lastSequenceSize % (fileTransferSequenceMaxLength * fileTransferPacketSize)`. \
 Sequence size is `(isLastSequence) ? lastSequenceSize : fileTransferSequenceMaxLength`. \
 Send an empty packet for the first file part. \
 One file part is 500 bytes long. \
