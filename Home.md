@@ -38,3 +38,14 @@ Read: `0x65(PIT) 0x0(Ignore)`
 ### End PIT Flash
 Write: `0x65(PIT) 0x3(End)` \
 Read: `0x65(PIT) 0x0(Ignore)`
+### Request PIT data dump
+Write: `0x65(PIT) 0x1(Dump)` \
+Read: `0x65(PIT) 0x0(File Size)`
+### Dump PIT data block
+One block is 500 bytes. \
+Write: `0x65(PIT) 0x2(FilePart) 0x0(Index)` \
+Read: `<PIT data block>`
+### End PIT dump 
+Identical to End PIT flash. \
+Write: `0x65(PIT) 0x3(End)` \
+Read: `0x65(PIT) 0x0(Ignore)`
