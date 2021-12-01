@@ -23,3 +23,18 @@ If Unknown is not 0:
 ### End Session
 Write: `0x67(End Session) 0x0(NoReboot)` -or- `0x67(End Session) 0x1(Reboot)` \
 Read: `0x67(End Session) 0x0(Unknown)`
+### Device Type
+Write: `0x64(Session) 0x1(Device Type)` \
+Read: `0x64(Session) 0x0(Unknown)`
+### Request PIT flash
+Write: `0x65(PIT) 0x0(Flash)` \
+Read: `0x65(PIT) 0x0(Ignore)`
+### Begin PIT Flash
+Write: `0x65(PIT) 0x2(Begin)` \
+Read: `0x65(PIT) 0x0(Ignore)`
+### Send PIT data
+Write: `<PIT data buffer>` \
+Read: `0x65(PIT) 0x0(Ignore)`
+### End PIT Flash
+Write: `0x65(PIT) 0x3(End)` \
+Read: `0x65(PIT) 0x0(Ignore)`
