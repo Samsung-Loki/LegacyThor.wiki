@@ -11,7 +11,7 @@ To perform a handshake, you need to send "ODIN", and check if response is "LOKE"
 
 ## Packets
 ### Begin Session
-Write: `0x64(Session) 0x0(Begin)` -or - `0x64(Session) 0x0(Begin) 0x4(Odin v4)` \
+Write: `0x64(Session) 0x0(Begin)` -or- `0x64(Session) 0x0(Begin) 0x4(Odin v4)` \
 Read: `0x64(Session) 0x0(Unknown)` \
 If Unknown is not 0:
 * fileTransferSequenceTimeout = 120000;
